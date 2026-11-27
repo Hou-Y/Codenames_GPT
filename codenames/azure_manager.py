@@ -69,7 +69,9 @@ class GPT:
         self.conversation_history.append({"role": "user", "content": prompt})
         response = self.client.chat.completions.create(
             messages=self.conversation_history,
-            model=self.deployment_name
+            model=self.deployment_name,
+            max_completion_tokens=1024,
+            #reasoning_effort="low", #temporary for testing
         ).choices[0].message.content
         self.conversation_history.append({"role": "assistant", "content": response})
         return response
